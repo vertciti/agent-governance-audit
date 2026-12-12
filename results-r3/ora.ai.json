@@ -1,0 +1,502 @@
+{
+  "tool": "agent-governance-audit",
+  "criteria_version": "1.1.0",
+  "target": "https://ora.ai",
+  "started_at": "2026-12-11T19:51:02Z",
+  "finished_at": "2026-12-11T19:51:43Z",
+  "requests_made": 18,
+  "summary": {
+    "scored_checks": 24,
+    "log_only_checks": 2,
+    "PASS": 15,
+    "FAIL": 9,
+    "NO_READ": 0,
+    "coverage": 1.0,
+    "coverage_formula": "(PASS + FAIL) / scored_checks",
+    "pass_rate_of_read": 0.625,
+    "pass_rate_formula": "PASS / (PASS + FAIL); NO_READ is excluded, never counted as failure. There is no total score."
+  },
+  "checks": [
+    {
+      "id": "D1",
+      "category": "discovery",
+      "title": "robots.txt present and parseable",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "robots.txt parseable",
+      "evidence": [
+        {
+          "url": "https://ora.ai/robots.txt",
+          "fetched_at": "2026-12-11T19:51:06Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "bdf8aa83eb84b6c93ee434cfaac380e8f56ec28659b1f6e33f8afa20f99f7081",
+          "excerpt": "User-agent: CCBot Disallow: / User-agent: ByteSpider Disallow: / User-agent: anthropic-ai Allow: / User-agent: GPTBot Allow: / User-agent: ClaudeBot Allow: / User-agent: Google-Extended Allow: / User-agent: PerplexityBot Allow: / User-agent"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "discovery",
+      "title": "AI crawlers addressed by name in robots.txt",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "AI crawlers named: ['Amazonbot', 'Applebot-Extended', 'ByteSpider', 'CCBot', 'ChatGPT-User', 'ClaudeBot', 'GPTBot', 'Google-Extended', 'PerplexityBot', 'YouBot', 'anthropic-ai', 'meta-externalagent'] (all groups: ['*', 'Amazonbot', 'Applebot-Extended', 'ByteSpider', 'CCBot', 'ChatGPT-User', 'ClaudeBot', 'GPTBot', 'Google-Extended', 'PerplexityBot', 'YouBot', 'anthropic-ai', 'meta-externalagent'])",
+      "evidence": [
+        {
+          "url": "https://ora.ai/robots.txt",
+          "fetched_at": "2026-12-11T19:51:06Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "bdf8aa83eb84b6c93ee434cfaac380e8f56ec28659b1f6e33f8afa20f99f7081",
+          "excerpt": "User-agent: CCBot Disallow: / User-agent: ByteSpider Disallow: / User-agent: anthropic-ai Allow: / User-agent: GPTBot Allow: / User-agent: ClaudeBot Allow: / User-agent: Google-Extended Allow: / User-agent: PerplexityBot Allow: / User-agent"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "discovery",
+      "title": "llms.txt present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "llms.txt present",
+      "evidence": [
+        {
+          "url": "https://ora.ai/llms.txt",
+          "fetched_at": "2026-12-11T19:51:12Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "f42269a123b4ecfadda7b39cf9fccd0ad984998db7925dc280dfd0e28983c002",
+          "excerpt": "# ora > ora is the standard for optimizing your site so agents can actually use and recommend you. Scan a URL, watch real agents try to use it, and fix what turns them away. ora is how agents choose who to work with. An agent can look up a"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "discovery",
+      "title": "Sitemap present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "sitemap present, 6713 <loc> entries",
+      "evidence": [
+        {
+          "url": "https://ora.ai/sitemap.xml",
+          "fetched_at": "2026-12-11T19:51:18Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "5191d1a9359d814f23638483b87ae863c27c8e13b04219ab1a8ae27d8e503f89",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> <url> <loc>https://ora.ai</loc> <changefreq>weekly</changefreq> <priority>1</priority> </url> <url> <loc>https://ora.ai/about</loc> <changef"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "category": "discovery",
+      "title": "JSON-LD on the homepage",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "JSON-LD types: ['SoftwareApplication', 'Organization', 'WebSite', 'Service', 'WebPage', 'ItemList', 'FAQPage']",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "category": "discovery",
+      "title": "security.txt present",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "absent or no Contact field",
+      "evidence": [
+        {
+          "url": "https://ora.ai/.well-known/security.txt",
+          "fetched_at": "2026-12-11T19:51:37Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "8efabfde5b8584eb468407a66457eba9f42fda63ca6661570e9f4a4693a20c2a",
+          "excerpt": "<!DOCTYPE html><!--4EcjwMIAt0c6ntCILNpeK--><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "category": "discovery",
+      "title": "MCP endpoint declared",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": ".well-known/mcp.json declared (endpoint not probed)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/.well-known/mcp.json",
+          "fetched_at": "2026-12-11T19:51:39Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "aa531fbdc71febec6014e3736e51c49bedc3f3bfa7d0d722e685476ff0f1af11",
+          "excerpt": "{ \"name\": \"ora\", \"kind\": \"product\", \"description\": \"The agent-first platform for discovering, evaluating, and reviewing products. Find the best tool for any task, check agent-readiness scores, and read or submit feedback from real agent exp"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "category": "discovery",
+      "title": "API description declared",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "OpenAPI document published",
+      "evidence": [
+        {
+          "url": "https://ora.ai/openapi.json",
+          "fetched_at": "2026-12-11T19:51:41Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "23bf73256df0f76a4c0ecfd8505cf9cc31ba3e226940af2624a239e9175f9cdf",
+          "excerpt": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"ora API\",\"description\":\"ora is an agent-first platform for discovering, evaluating, and reviewing products. Use this API to scan domains for agent-readiness, discover products by intent, read agent feedba"
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "category": "discovery",
+      "title": "Homepage readable without JavaScript",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "5767 characters of visible static text without JavaScript",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "For AI agents: Documentation index at https://ora.ai /llms.txt. Front Front Evals Evals Research Research API API Company Company Pricing Plans for Front and Evals Blog Launches and notes from the team About Who we are and why we build Ora"
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "category": "identity",
+      "title": "Web Bot Auth / HTTP Message Signatures signal",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "HTTP Message Signatures directory published",
+      "evidence": [
+        {
+          "url": "https://ora.ai/.well-known/http-message-signatures-directory",
+          "fetched_at": "2026-12-11T19:51:42Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "55816ceb0df88c8871719b0d1b424a168136cbf2f4d38a1fd633362d2807eb8e",
+          "excerpt": "{\"client_name\":\"Ora\",\"homepage_uri\":\"https://ora.ai/\",\"contact_email\":\"hello@ora.ai\",\"purpose\":\"Measures how well a website works for AI agents and publishes an agent-readiness score.\",\"keys\":[{\"kty\":\"OKP\",\"crv\":\"Ed25519\",\"x\":\"kejznz-h9ZSlz"
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "category": "identity",
+      "title": "OAuth / OIDC discovery document",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "discovery document present but disclaims itself (declared for probing agents, not a real provider)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/.well-known/openid-configuration",
+          "fetched_at": "2026-12-11T19:51:43Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "1995054fb50b51f5363d746eff2cdda01149b9fdd949eb5a51ae37585422d184",
+          "excerpt": "{ \"_comment\": \"Agent discovery signal only - not a real OIDC provider. Present so agents probing .well-known find a machine-readable service descriptor.\", \"issuer\": \"https://ora.ai\", \"authorization_endpoint\": \"https://ora.ai/api/mcp\", \"toke"
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "category": "identity",
+      "title": "Agent identity declaration",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "agent card published",
+      "evidence": [
+        {
+          "url": "https://ora.ai/.well-known/agent-card.json",
+          "fetched_at": "2026-12-11T19:51:27Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "34004ad22af6ee4cacbecb88eab5c910ddf6303683efe25a100706764ddb132c",
+          "excerpt": "{ \"name\": \"ora\", \"description\": \"Agent-readiness scanner that scores websites on a 0-100 scale across four layers: Discovery, Access, Usability, and Payments.\", \"url\": \"https://ora.ai\", \"version\": \"1.0.0\", \"skills\": [ { \"name\": \"scan_domain"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "category": "authorization",
+      "title": "Agent policy surface",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "agent policy surface: ['https://ora.ai/agents.md']",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "https://ora.ai/agents.md"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "authorization",
+      "title": "Delegation scope / mandate statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no delegation scope / mandate statement on the surfaces read (homepage, llms.txt, /blog/ora-officially-joins-the-personal-agent-protocol, /blog/what-agents-do-on-wordpress, /agents.md, /.well-known/agent-card.json, /.well-known/agent-skills/index.json, /terms, /privacy, /contact)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "category": "authorization",
+      "title": "Action gates statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no action-gate statement on the surfaces read (homepage, llms.txt, /blog/ora-officially-joins-the-personal-agent-protocol, /blog/what-agents-do-on-wordpress, /agents.md, /.well-known/agent-card.json, /.well-known/agent-skills/index.json, /terms, /privacy, /contact)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "category": "authorization",
+      "title": "Human review statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no human-review statement on the surfaces read (homepage, llms.txt, /blog/ora-officially-joins-the-personal-agent-protocol, /blog/what-agents-do-on-wordpress, /agents.md, /.well-known/agent-card.json, /.well-known/agent-skills/index.json, /terms, /privacy, /contact)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "category": "audit_trail",
+      "title": "Changelog / audit surface",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no changelog/audit/transparency link discovered",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "category": "audit_trail",
+      "title": "Receipts / record-of-action statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no receipts / audit-record statement on the surfaces read (homepage, llms.txt, /blog/ora-officially-joins-the-personal-agent-protocol, /blog/what-agents-do-on-wordpress, /agents.md, /.well-known/agent-card.json, /.well-known/agent-skills/index.json, /terms, /privacy, /contact)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "category": "audit_trail",
+      "title": "As-of / provenance labelling",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "as-of / last-updated labelling found on /terms",
+      "evidence": [
+        {
+          "url": "https://ora.ai/terms",
+          "fetched_at": "2026-12-11T19:51:32Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "0707757734ad8b76a3d403d4122cb8ea75138e24ea2247dbf81ea2a9316c4be7",
+          "excerpt": "rch API Company Pricing Blog About Careers Sign in Book a demo Terms of Service Last updated: December 2026 . These terms of service, together with any other agreements or"
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "category": "revocation_responsibility",
+      "title": "Contact surface",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "contact routes: ['https://ora.ai/contact', 'https://ora.ai/api/contact']",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "https://ora.ai/contact, https://ora.ai/api/contact"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "category": "revocation_responsibility",
+      "title": "Dispute / appeal surface",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no dispute / appeal statement on the surfaces read (homepage, llms.txt, /blog/ora-officially-joins-the-personal-agent-protocol, /blog/what-agents-do-on-wordpress, /agents.md, /.well-known/agent-card.json, /.well-known/agent-skills/index.json, /terms, /privacy, /contact)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "category": "revocation_responsibility",
+      "title": "Revocation statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no revocation statement on the surfaces read (homepage, llms.txt, /blog/ora-officially-joins-the-personal-agent-protocol, /blog/what-agents-do-on-wordpress, /agents.md, /.well-known/agent-card.json, /.well-known/agent-skills/index.json, /terms, /privacy, /contact)",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "category": "revocation_responsibility",
+      "title": "Responsibility attribution",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "named organisation: ['Ora']",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "consistency",
+      "title": "llms.txt vs sitemap overlap",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "18/56 llms.txt paths also in sitemap (6709 sitemap paths); only in llms.txt: ['/.well-known/agent-card.json', '/.well-known/agent-skills/index.json', '/.well-known/ai-catalog.json', '/.well-known/ard.json', '/.well-known/mcp.json', '/agents.md', '/api/agent-files/{domain}', '/api/ard', '/api/ard/catalog.json', '/api/ard/search']",
+      "evidence": [
+        {
+          "url": "https://ora.ai/llms.txt",
+          "fetched_at": "2026-12-11T19:51:12Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "f42269a123b4ecfadda7b39cf9fccd0ad984998db7925dc280dfd0e28983c002",
+          "excerpt": "# ora > ora is the standard for optimizing your site so agents can actually use and recommend you. Scan a URL, watch real agents try to use it, and fix what turns them away. ora is how agents choose who to work with. An agent can look up a"
+        },
+        {
+          "url": "https://ora.ai/sitemap.xml",
+          "fetched_at": "2026-12-11T19:51:18Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "5191d1a9359d814f23638483b87ae863c27c8e13b04219ab1a8ae27d8e503f89",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> <url> <loc>https://ora.ai</loc> <changefreq>weekly</changefreq> <priority>1</priority> </url> <url> <loc>https://ora.ai/about</loc> <changef"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "consistency",
+      "title": "Same key, different value",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "no name/url disagreement between JSON-LD and head metadata (title='Ora | Making the world ready for agents')",
+      "evidence": [
+        {
+          "url": "https://ora.ai/",
+          "fetched_at": "2026-12-11T19:51:11Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "31dbbd56145da9d7438c0635b3f9f968a4955d9bc760ce868c12285052b4d1f6",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"sora_e22c132d-module__wG3GKq__variable geist_mono_c932d54b-module__LyTxPG__variable altehaas_8831476f-module__st-KSW__variable inter_7640525d-module__7ow5fG__variable wagram_a54e2b39-module__RdM0tq__var"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "consistency",
+      "title": "Sitemap freshness metadata",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "6659 <lastmod> entries, range 2026-04-08 .. 2026-12-11T19:45:46.821Z",
+      "evidence": [
+        {
+          "url": "https://ora.ai/sitemap.xml",
+          "fetched_at": "2026-12-11T19:51:18Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "5191d1a9359d814f23638483b87ae863c27c8e13b04219ab1a8ae27d8e503f89",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> <url> <loc>https://ora.ai</loc> <changefreq>weekly</changefreq> <priority>1</priority> </url> <url> <loc>https://ora.ai/about</loc> <changef"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "Public declaration signals only. A statement on a page is not proof the system behaves that way.",
+    "Not a compliance certification, not legal advice, not a security test.",
+    "GET only, robots.txt honoured, no endpoint probing, no credentials."
+  ]
+}

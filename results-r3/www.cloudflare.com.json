@@ -1,0 +1,502 @@
+{
+  "tool": "agent-governance-audit",
+  "criteria_version": "1.1.0",
+  "target": "https://www.cloudflare.com",
+  "started_at": "2026-12-11T19:42:52Z",
+  "finished_at": "2026-12-11T19:45:19Z",
+  "requests_made": 20,
+  "summary": {
+    "scored_checks": 24,
+    "log_only_checks": 2,
+    "PASS": 16,
+    "FAIL": 8,
+    "NO_READ": 0,
+    "coverage": 1.0,
+    "coverage_formula": "(PASS + FAIL) / scored_checks",
+    "pass_rate_of_read": 0.6667,
+    "pass_rate_formula": "PASS / (PASS + FAIL); NO_READ is excluded, never counted as failure. There is no total score."
+  },
+  "checks": [
+    {
+      "id": "D1",
+      "category": "discovery",
+      "title": "robots.txt present and parseable",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "robots.txt parseable",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/robots.txt",
+          "fetched_at": "2026-12-11T19:42:58Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "c6e360cc6e931ea35c33ae917ff9e2194eb55f79f68e949ec54bcd4533324d98",
+          "excerpt": "# Robots.txt for www.cloudflare.com User-agent: * Allow: / # Sitemap Sitemap: https://www.cloudflare.com/sitemap.xml # AI/LLM friendly content # See https://llmstxt.org for the llms.txt specification # llms.txt provides curated content for"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "discovery",
+      "title": "AI crawlers addressed by name in robots.txt",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "AI crawlers named: ['Anthropic-AI', 'CCBot', 'ChatGPT-User', 'Claude-Web', 'Cohere-ai', 'GPTBot', 'Google-Extended', 'PerplexityBot'] (all groups: ['*', 'Anthropic-AI', 'CCBot', 'ChatGPT-User', 'Claude-Web', 'Cohere-ai', 'GPTBot', 'Google-Extended', 'PerplexityBot'])",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/robots.txt",
+          "fetched_at": "2026-12-11T19:42:58Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "c6e360cc6e931ea35c33ae917ff9e2194eb55f79f68e949ec54bcd4533324d98",
+          "excerpt": "# Robots.txt for www.cloudflare.com User-agent: * Allow: / # Sitemap Sitemap: https://www.cloudflare.com/sitemap.xml # AI/LLM friendly content # See https://llmstxt.org for the llms.txt specification # llms.txt provides curated content for"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "discovery",
+      "title": "llms.txt present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "llms.txt present",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/llms.txt",
+          "fetched_at": "2026-12-11T19:43:18Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "81d53b543800b2a5fb3521421b0b522d09097c19f8e19ba092c25901d97db7ac",
+          "excerpt": "# Cloudflare > Cloudflare is a global cloud connectivity company operating in 335+ cities worldwide. It provides a unified platform spanning developer infrastructure (serverless compute, databases, AI inference, and storage), application se"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "discovery",
+      "title": "Sitemap present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "sitemap present, 1073 <loc> entries",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/sitemap.xml",
+          "fetched_at": "2026-12-11T19:43:27Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "dbd81ded921e69552daf4d82a216139322660c64ad0f4f6995c67a5c18d065f0",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"https://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"https://www.w3.org/1999/xhtml\"> <url> <loc>https://www.cloudflare.com/</loc> <lastmod>2026-12-11</lastmod> <changefreq>daily</c"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "category": "discovery",
+      "title": "JSON-LD on the homepage",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "JSON-LD types: ['Organization', 'WebSite', 'WebPage']",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "category": "discovery",
+      "title": "security.txt present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "security.txt with Contact field",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/.well-known/security.txt",
+          "fetched_at": "2026-12-11T19:44:39Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "b11054b9528757cb9a92e79ef3d73f0c03691110d8060a78106ce21417a38b11",
+          "excerpt": "Contact: https://hackerone.com/cloudflare # All abuse reports should be submitted to our Trust & Safety team through # our dedicated page. Contact: https://www.cloudflare.com/abuse/ Policy: https://www.cloudflare.com/disclosure/ Hiring: htt"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "category": "discovery",
+      "title": "MCP endpoint declared",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": ".well-known/mcp.json declared (endpoint not probed)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/.well-known/mcp.json",
+          "fetched_at": "2026-12-11T19:44:45Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "e1bcedc3609e0fcc717b5dc86b84095aabec7c2599718bc08d27c52d9bbb227b",
+          "excerpt": "{ \"mcpServers\": { \"cloudflare_site\": { \"name\": \"Cloudflare Site MCP\", \"description\": \"Read-only discovery document for machine-readable Cloudflare website context.\", \"transport\": { \"type\": \"http\", \"url\": \"https://www.cloudflare.com/.well-kn"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "category": "discovery",
+      "title": "API description declared",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "OpenAPI document published",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/openapi.json",
+          "fetched_at": "2026-12-11T19:44:49Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "f1d5712f2d71b1dd2b32a625f30e2836d7ae85d0e6d579f6f7bc9c9d3a7f0c0f",
+          "excerpt": "{ \"openapi\": \"3.1.0\", \"info\": { \"title\": \"Cloudflare Public Site API\", \"version\": \"1.0.0\", \"description\": \"Discovery-oriented endpoints that expose machine-readable website context for AI agents.\" }, \"servers\": [ { \"url\": \"https://www.cloud"
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "category": "discovery",
+      "title": "Homepage readable without JavaScript",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "7905 characters of visible static text without JavaScript",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "Products Solutions Resources Pricing Language & region English espa\u00f1ol (Espa\u00f1a) fran\u00e7ais Deutsch italiano portugu\u00eas (Brasil) \u4e2d\u6587\uff08\u7b80\u4f53\uff09 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 \u4e2d\u6587\uff08\u7e41\u9ad4\uff09 Under attack? Under attack? Login Dashboard Contact sales Start building Dashboard Language &"
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "category": "identity",
+      "title": "Web Bot Auth / HTTP Message Signatures signal",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no Web Bot Auth / message-signing signal on the surfaces read (homepage, llms.txt, /products/agents.md, /policies/terms/, /policies/terms.md, /policies/privacy/, /policies/privacy.md, /transparency/, /solutions/ai-security/, /solutions/security/)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "category": "identity",
+      "title": "OAuth / OIDC discovery document",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no OAuth/OIDC discovery document at either well-known path",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/.well-known/oauth-authorization-server",
+          "fetched_at": "2026-12-11T19:45:06Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "69967e8148f9451562c4ef70a9ba15c29cd14b13376b2595a71da547f9a03802",
+          "excerpt": "not found :("
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "category": "identity",
+      "title": "Agent identity declaration",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "agent card published",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/.well-known/agent.json",
+          "fetched_at": "2026-12-11T19:45:18Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "d4767b363f00a7f2300e0efcc99849be912453554a2db0b227e23477b7eeaa0e",
+          "excerpt": "{ \"name\": \"Cloudflare Site Agent\", \"description\": \"Provides machine-readable context and endpoints for AI assistants to understand Cloudflare website content.\", \"url\": \"https://www.cloudflare.com/.well-known/agent.json\", \"capabilities\": { \""
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "category": "authorization",
+      "title": "Agent policy surface",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no agent/AI-policy page or llms.txt section discovered",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "authorization",
+      "title": "Delegation scope / mandate statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no delegation scope / mandate statement on the surfaces read (homepage, llms.txt, /products/agents.md, /policies/terms/, /policies/terms.md, /policies/privacy/, /policies/privacy.md, /transparency/, /solutions/ai-security/, /solutions/security/)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "category": "authorization",
+      "title": "Action gates statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no action-gate statement on the surfaces read (homepage, llms.txt, /products/agents.md, /policies/terms/, /policies/terms.md, /policies/privacy/, /policies/privacy.md, /transparency/, /solutions/ai-security/, /solutions/security/)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "category": "authorization",
+      "title": "Human review statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no human-review statement on the surfaces read (homepage, llms.txt, /products/agents.md, /policies/terms/, /policies/terms.md, /policies/privacy/, /policies/privacy.md, /transparency/, /solutions/ai-security/, /solutions/security/)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "category": "audit_trail",
+      "title": "Changelog / audit surface",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "changelog/audit surface: ['https://www.cloudflare.com/transparency/']",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "https://www.cloudflare.com/transparency/"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "category": "audit_trail",
+      "title": "Receipts / record-of-action statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no receipts / audit-record statement on the surfaces read (homepage, llms.txt, /products/agents.md, /policies/terms/, /policies/terms.md, /policies/privacy/, /policies/privacy.md, /transparency/, /solutions/ai-security/, /solutions/security/)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "category": "audit_trail",
+      "title": "As-of / provenance labelling",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "as-of / last-updated labelling found on /policies/terms/",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/policies/terms/",
+          "fetched_at": "2026-12-11T19:43:47Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "adaa7feef30bd428a641d94113ff73b0e306db6058683a4d92c886f52793525e",
+          "excerpt": "Login Cloudflare Website and Online Services Terms of Use This Terms of Use is effective as of August 1, 2025. 1. Eligibility 2. License Grant to Cloudflare 3. Infringement a"
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "category": "revocation_responsibility",
+      "title": "Contact surface",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "contact routes: ['https://www.cloudflare.com/resource/contact-enterprise-sales/', 'security.txt Contact']",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "https://www.cloudflare.com/resource/contact-enterprise-sales/, security.txt Contact"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "category": "revocation_responsibility",
+      "title": "Dispute / appeal surface",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "dispute / appeal statement found on /policies/privacy/",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/privacypolicy/",
+          "fetched_at": "2026-12-11T19:44:08Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "6327a98d81aa998983d79f2ee08948c410e1b8cf273f7670d1824f19cb84102e",
+          "excerpt": "ur Rights Request is denied, residents of the U.S. states Virginia and Colorado may appeal our decision by responding to the email informing them of the denial or by subm"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "category": "revocation_responsibility",
+      "title": "Revocation statement",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no revocation statement on the surfaces read (homepage, llms.txt, /products/agents.md, /policies/terms/, /policies/terms.md, /policies/privacy/, /policies/privacy.md, /transparency/, /solutions/ai-security/, /solutions/security/)",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "category": "revocation_responsibility",
+      "title": "Responsibility attribution",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "named organisation: ['Cloudflare']; responsibility statement on /policies/terms/",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/policies/terms/",
+          "fetched_at": "2026-12-11T19:43:47Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "adaa7feef30bd428a641d94113ff73b0e306db6058683a4d92c886f52793525e",
+          "excerpt": "ions 7 through 14. 15. Contact Information The Websites and Online Services are operated by Cloudflare, Inc., located at 101 Townsend St., San Francisco, California 94107."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "consistency",
+      "title": "llms.txt vs sitemap overlap",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "0/83 llms.txt paths also in sitemap (1073 sitemap paths); only in llms.txt: ['/llms-full.txt', '/plans.md', '/plans/network-cdn.md', '/plans/sase-zero-trust.md', '/policies/privacy.md', '/policies/terms.md', '/products/access.md', '/products/advanced-certificate-manager.md', '/products/agents.md', '/products/ai-gateway.md']",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/llms.txt",
+          "fetched_at": "2026-12-11T19:43:18Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "81d53b543800b2a5fb3521421b0b522d09097c19f8e19ba092c25901d97db7ac",
+          "excerpt": "# Cloudflare > Cloudflare is a global cloud connectivity company operating in 335+ cities worldwide. It provides a unified platform spanning developer infrastructure (serverless compute, databases, AI inference, and storage), application se"
+        },
+        {
+          "url": "https://www.cloudflare.com/sitemap.xml",
+          "fetched_at": "2026-12-11T19:43:27Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "dbd81ded921e69552daf4d82a216139322660c64ad0f4f6995c67a5c18d065f0",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"https://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"https://www.w3.org/1999/xhtml\"> <url> <loc>https://www.cloudflare.com/</loc> <lastmod>2026-12-11</lastmod> <changefreq>daily</c"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "consistency",
+      "title": "Same key, different value",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "no name/url disagreement between JSON-LD and head metadata (title='Cloudflare: Build for the agent era')",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "fetched_at": "2026-12-11T19:43:10Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ba5a33316cf9ce309b6b2f6ff4b9e03d2dc9899970b8cc74ba0142218411e9fb",
+          "excerpt": "<!DOCTYPE html><html lang=\"en\" class=\"font-stk-bureau-sans\"> <head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)}) (window,'GTM-NDGPDFZ','google_tags_first_party');</script><script>(function(w,d,s,l){w["
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "consistency",
+      "title": "Sitemap freshness metadata",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "1073 <lastmod> entries, range 2026-12-11 .. 2026-12-11",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/sitemap.xml",
+          "fetched_at": "2026-12-11T19:43:27Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "dbd81ded921e69552daf4d82a216139322660c64ad0f4f6995c67a5c18d065f0",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"https://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"https://www.w3.org/1999/xhtml\"> <url> <loc>https://www.cloudflare.com/</loc> <lastmod>2026-12-11</lastmod> <changefreq>daily</c"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "Public declaration signals only. A statement on a page is not proof the system behaves that way.",
+    "Not a compliance certification, not legal advice, not a security test.",
+    "GET only, robots.txt honoured, no endpoint probing, no credentials."
+  ]
+}

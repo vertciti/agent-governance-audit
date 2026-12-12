@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-governance-audit"
+version = "0.1.0"
+description = "Audit a site's public agent-governance signals: identity, authorization, audit trail, revocation, responsibility. Per-check evidence, no total score."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jiahui Miao" }]
+dependencies = []
+
+[project.scripts]
+agent-governance-audit = "agent_governance_audit.cli:main"
+
+[tool.setuptools]
+packages = ["agent_governance_audit"]

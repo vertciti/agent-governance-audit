@@ -1,0 +1,412 @@
+{
+  "tool": "agent-governance-audit",
+  "criteria_version": "1.1.0",
+  "target": "https://vertciti.com",
+  "started_at": "2026-12-11T19:40:12Z",
+  "finished_at": "2026-12-11T19:41:43Z",
+  "requests_made": 19,
+  "summary": {
+    "scored_checks": 24,
+    "log_only_checks": 2,
+    "PASS": 5,
+    "FAIL": 1,
+    "NO_READ": 18,
+    "coverage": 0.25,
+    "coverage_formula": "(PASS + FAIL) / scored_checks",
+    "pass_rate_of_read": 0.8333,
+    "pass_rate_formula": "PASS / (PASS + FAIL); NO_READ is excluded, never counted as failure. There is no total score."
+  },
+  "checks": [
+    {
+      "id": "D1",
+      "category": "discovery",
+      "title": "robots.txt present and parseable",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "robots.txt parseable",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/robots.txt",
+          "fetched_at": "2026-12-11T19:40:16Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "188f93dd209b4816fb05fc630fab58466f4f1b0cecedf07b5c674fde34145ec4",
+          "excerpt": "# vertciti.com crawler policy \u2014 public pages may be read and indexed. # Agent governance (delegation, gates, revocation, responsibility): # https://vertciti.com/en/agents/ \u00b7 https://vertciti.com/agents/ # Machine-readable site guide: https:"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "discovery",
+      "title": "AI crawlers addressed by name in robots.txt",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "AI crawlers named: ['Applebot-Extended', 'CCBot', 'ChatGPT-User', 'ClaudeBot', 'GPTBot', 'Google-Extended', 'Meta-ExternalAgent', 'OAI-SearchBot', 'PerplexityBot'] (all groups: ['*', 'Applebot', 'Applebot-Extended', 'Bingbot', 'CCBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'DuckDuckBot', 'GPTBot', 'Google-Extended', 'Googlebot', 'Meta-ExternalAgent', 'OAI-SearchBot', 'Perplexity-User', 'PerplexityBot'])",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/robots.txt",
+          "fetched_at": "2026-12-11T19:40:16Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "188f93dd209b4816fb05fc630fab58466f4f1b0cecedf07b5c674fde34145ec4",
+          "excerpt": "# vertciti.com crawler policy \u2014 public pages may be read and indexed. # Agent governance (delegation, gates, revocation, responsibility): # https://vertciti.com/en/agents/ \u00b7 https://vertciti.com/agents/ # Machine-readable site guide: https:"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "discovery",
+      "title": "llms.txt present",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: incomplete_read: 12299 of 23061 bytes",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/llms.txt",
+          "fetched_at": "2026-12-11T19:40:50Z",
+          "status": 200,
+          "error": "incomplete_read: 12299 of 23061 bytes",
+          "body_sha256": "38170f7b14f586b69fbfbc520ee87361b2d19cc83160a4eb483513bb4978a4fa",
+          "excerpt": "# vertciti > vertciti (VERTCITY LLC) builds N=1 personal AI infrastructure \u2014 a complete AI operating system run for exactly one person, its founder Jiahui Miao \u2014 and publishes the build, the figures and the corrections in the open. / vertci"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "discovery",
+      "title": "Sitemap present",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: incomplete_read: 12091 of 28609 bytes",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/sitemap.xml",
+          "fetched_at": "2026-12-11T19:41:09Z",
+          "status": 200,
+          "error": "incomplete_read: 12091 of 28609 bytes",
+          "body_sha256": "6b1cbd68529188ef46e4e5fd19a668301f2470df37ed670e54740459032fd016",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> <url> <loc>https://vertciti.com/</loc> <lastmod>2026-12-11</lastmod> </url> <url> <loc>https://ve"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "category": "discovery",
+      "title": "JSON-LD on the homepage",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: incomplete_read: 44932 of 54111 bytes",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>vertciti \u2014 \u4e00\u5bb6\u516c\u53f8\uff0c\u4e00\u4e2a\u4eba\u751f\u3002</title> <meta content=\"vertciti \u628a\u5168\u90e8\u8d44\u6e90\u7528\u6765\u8fd0\u8425\u4e00\u4e2a\u4eba\u7684\u4eba\u751f\u2014\u2014\u521b\u59cb\u4eba\u82d7\u5bb6"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "category": "discovery",
+      "title": "security.txt present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "security.txt with Contact field",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/.well-known/security.txt",
+          "fetched_at": "2026-12-11T19:41:13Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "df4249879958a0f06622361113e1fef0ff14600225dc0db48f776aa8403e5b14",
+          "excerpt": "Contact: mailto:contact@vertciti.com Expires: 2027-09-27T00:00:00.000Z Preferred-Languages: en, zh Canonical: https://vertciti.com/.well-known/security.txt Policy: https://vertciti.com/security/"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "category": "discovery",
+      "title": "MCP endpoint declared",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "D8",
+      "category": "discovery",
+      "title": "API description declared",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "D9",
+      "category": "discovery",
+      "title": "Homepage readable without JavaScript",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: incomplete_read: 44932 of 54111 bytes",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>vertciti \u2014 \u4e00\u5bb6\u516c\u53f8\uff0c\u4e00\u4e2a\u4eba\u751f\u3002</title> <meta content=\"vertciti \u628a\u5168\u90e8\u8d44\u6e90\u7528\u6765\u8fd0\u8425\u4e00\u4e2a\u4eba\u7684\u4eba\u751f\u2014\u2014\u521b\u59cb\u4eba\u82d7\u5bb6"
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "category": "identity",
+      "title": "Web Bot Auth / HTTP Message Signatures signal",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "I2",
+      "category": "identity",
+      "title": "OAuth / OIDC discovery document",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no OAuth/OIDC discovery document at either well-known path",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/.well-known/oauth-authorization-server",
+          "fetched_at": "2026-12-11T19:41:38Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "16512ca1d418cbe97644aa2fbc52a1d74103677a8eea6faa5d2b363244ce0823",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>404 \u2014 vertciti</title> <meta content=\"vertciti\uff1a\u9875\u9762\u4e0d\u5b58\u5728\u3002\" name=\"description\"/>"
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "category": "identity",
+      "title": "Agent identity declaration",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "A1",
+      "category": "authorization",
+      "title": "Agent policy surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: homepage and llms.txt both unreadable",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>vertciti \u2014 \u4e00\u5bb6\u516c\u53f8\uff0c\u4e00\u4e2a\u4eba\u751f\u3002</title> <meta content=\"vertciti \u628a\u5168\u90e8\u8d44\u6e90\u7528\u6765\u8fd0\u8425\u4e00\u4e2a\u4eba\u7684\u4eba\u751f\u2014\u2014\u521b\u59cb\u4eba\u82d7\u5bb6"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "authorization",
+      "title": "Delegation scope / mandate statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "A3",
+      "category": "authorization",
+      "title": "Action gates statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "A4",
+      "category": "authorization",
+      "title": "Human review statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "U1",
+      "category": "audit_trail",
+      "title": "Changelog / audit surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: homepage and llms.txt both unreadable",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>vertciti \u2014 \u4e00\u5bb6\u516c\u53f8\uff0c\u4e00\u4e2a\u4eba\u751f\u3002</title> <meta content=\"vertciti \u628a\u5168\u90e8\u8d44\u6e90\u7528\u6765\u8fd0\u8425\u4e00\u4e2a\u4eba\u7684\u4eba\u751f\u2014\u2014\u521b\u59cb\u4eba\u82d7\u5bb6"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "category": "audit_trail",
+      "title": "Receipts / record-of-action statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "U3",
+      "category": "audit_trail",
+      "title": "As-of / provenance labelling",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "as-of / last-updated labelling found on security.txt",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/.well-known/security.txt",
+          "fetched_at": "2026-12-11T19:41:13Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "df4249879958a0f06622361113e1fef0ff14600225dc0db48f776aa8403e5b14",
+          "excerpt": "last updated (Expires field) Contact: mailto:contact@vertciti.com Expires: 2027-09-27T00:00:"
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "category": "revocation_responsibility",
+      "title": "Contact surface",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "contact routes: ['security.txt Contact']",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "security.txt Contact"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "category": "revocation_responsibility",
+      "title": "Dispute / appeal surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "R3",
+      "category": "revocation_responsibility",
+      "title": "Revocation statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "R4",
+      "category": "revocation_responsibility",
+      "title": "Responsibility attribution",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable surface",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>vertciti \u2014 \u4e00\u5bb6\u516c\u53f8\uff0c\u4e00\u4e2a\u4eba\u751f\u3002</title> <meta content=\"vertciti \u628a\u5168\u90e8\u8d44\u6e90\u7528\u6765\u8fd0\u8425\u4e00\u4e2a\u4eba\u7684\u4eba\u751f\u2014\u2014\u521b\u59cb\u4eba\u82d7\u5bb6"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "consistency",
+      "title": "llms.txt vs sitemap overlap",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "not comparable: llms.txt missing/unreadable, sitemap missing/unreadable",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/llms.txt",
+          "fetched_at": "2026-12-11T19:40:50Z",
+          "status": 200,
+          "error": "incomplete_read: 12299 of 23061 bytes",
+          "body_sha256": "38170f7b14f586b69fbfbc520ee87361b2d19cc83160a4eb483513bb4978a4fa",
+          "excerpt": "# vertciti > vertciti (VERTCITY LLC) builds N=1 personal AI infrastructure \u2014 a complete AI operating system run for exactly one person, its founder Jiahui Miao \u2014 and publishes the build, the figures and the corrections in the open. / vertci"
+        },
+        {
+          "url": "https://vertciti.com/sitemap.xml",
+          "fetched_at": "2026-12-11T19:41:09Z",
+          "status": 200,
+          "error": "incomplete_read: 12091 of 28609 bytes",
+          "body_sha256": "6b1cbd68529188ef46e4e5fd19a668301f2470df37ed670e54740459032fd016",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> <url> <loc>https://vertciti.com/</loc> <lastmod>2026-12-11</lastmod> </url> <url> <loc>https://ve"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "consistency",
+      "title": "Same key, different value",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "homepage not read: incomplete_read: 44932 of 54111 bytes",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/",
+          "fetched_at": "2026-12-11T19:40:31Z",
+          "status": 200,
+          "error": "incomplete_read: 44932 of 54111 bytes",
+          "body_sha256": "397ab10fe75c2d512a7a3e2e78a4921c8164502234ff8a6d45f89c97087530c8",
+          "excerpt": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta charset=\"utf-8\"/> <meta content=\"width=device-width, initial-scale=1, viewport-fit=cover\" name=\"viewport\"/> <title>vertciti \u2014 \u4e00\u5bb6\u516c\u53f8\uff0c\u4e00\u4e2a\u4eba\u751f\u3002</title> <meta content=\"vertciti \u628a\u5168\u90e8\u8d44\u6e90\u7528\u6765\u8fd0\u8425\u4e00\u4e2a\u4eba\u7684\u4eba\u751f\u2014\u2014\u521b\u59cb\u4eba\u82d7\u5bb6"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "consistency",
+      "title": "Sitemap freshness metadata",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: sitemap absent or unreadable",
+      "evidence": [
+        {
+          "url": "https://vertciti.com/sitemap.xml",
+          "fetched_at": "2026-12-11T19:41:09Z",
+          "status": 200,
+          "error": "incomplete_read: 12091 of 28609 bytes",
+          "body_sha256": "6b1cbd68529188ef46e4e5fd19a668301f2470df37ed670e54740459032fd016",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> <url> <loc>https://vertciti.com/</loc> <lastmod>2026-12-11</lastmod> </url> <url> <loc>https://ve"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "Public declaration signals only. A statement on a page is not proof the system behaves that way.",
+    "Not a compliance certification, not legal advice, not a security test.",
+    "GET only, robots.txt honoured, no endpoint probing, no credentials."
+  ]
+}

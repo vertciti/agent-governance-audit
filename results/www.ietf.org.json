@@ -1,0 +1,403 @@
+{
+  "tool": "agent-governance-audit",
+  "criteria_version": "1.0.0",
+  "target": "https://www.ietf.org",
+  "started_at": "2026-12-11T19:23:24Z",
+  "finished_at": "2026-12-11T19:23:50Z",
+  "requests_made": 15,
+  "summary": {
+    "scored_checks": 24,
+    "log_only_checks": 2,
+    "PASS": 3,
+    "FAIL": 4,
+    "NO_READ": 17,
+    "coverage": 0.2917,
+    "coverage_formula": "(PASS + FAIL) / scored_checks",
+    "pass_rate_of_read": 0.4286,
+    "pass_rate_formula": "PASS / (PASS + FAIL); NO_READ is excluded, never counted as failure. There is no total score."
+  },
+  "checks": [
+    {
+      "id": "D1",
+      "category": "discovery",
+      "title": "robots.txt present and parseable",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "robots.txt parseable",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/robots.txt",
+          "fetched_at": "2026-12-11T19:23:26Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ab0325f3171f1f1e6e221b92ec6c86909ea782804d5cf35f1802542cd78ef377",
+          "excerpt": "User-agent: * Disallow: /admin/ Disallow: /search/"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "discovery",
+      "title": "AI crawlers addressed by name in robots.txt",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "AI crawlers named: none (all groups: ['*'])",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/robots.txt",
+          "fetched_at": "2026-12-11T19:23:26Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ab0325f3171f1f1e6e221b92ec6c86909ea782804d5cf35f1802542cd78ef377",
+          "excerpt": "User-agent: * Disallow: /admin/ Disallow: /search/"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "discovery",
+      "title": "llms.txt present",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "absent",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/llms.txt",
+          "fetched_at": "2026-12-11T19:23:31Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "discovery",
+      "title": "Sitemap present",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "sitemap present, 425 <loc> entries",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/sitemap.xml",
+          "fetched_at": "2026-12-11T19:23:33Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ce4aa3ac542e3c7ef55b6948d839739afe4f9e71a2acebe98fac5daec0cffca0",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> <url><loc>http://www.ietf.org/</loc><lastmod>2026-12-04</lastmod></url><url><loc>http://www.ietf."
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "category": "discovery",
+      "title": "JSON-LD on the homepage",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: IncompleteRead: IncompleteRead(0 bytes read)",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "category": "discovery",
+      "title": "security.txt present",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "absent or no Contact field",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/.well-known/security.txt",
+          "fetched_at": "2026-12-11T19:23:36Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "category": "discovery",
+      "title": "MCP endpoint declared",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "D8",
+      "category": "discovery",
+      "title": "API description declared",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "D9",
+      "category": "discovery",
+      "title": "Homepage readable without JavaScript",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: IncompleteRead: IncompleteRead(0 bytes read)",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "category": "identity",
+      "title": "Web Bot Auth / HTTP Message Signatures signal",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "I2",
+      "category": "identity",
+      "title": "OAuth / OIDC discovery document",
+      "mode": "scored",
+      "status": "FAIL",
+      "detail": "no OAuth/OIDC discovery document at either well-known path",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/.well-known/oauth-authorization-server",
+          "fetched_at": "2026-12-11T19:23:47Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "category": "identity",
+      "title": "Agent identity declaration",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "A1",
+      "category": "authorization",
+      "title": "Agent policy surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: homepage and llms.txt both unreadable",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "authorization",
+      "title": "Delegation scope / mandate statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "A3",
+      "category": "authorization",
+      "title": "Action gates statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "A4",
+      "category": "authorization",
+      "title": "Human review statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "U1",
+      "category": "audit_trail",
+      "title": "Changelog / audit surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: homepage and llms.txt both unreadable",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "category": "audit_trail",
+      "title": "Receipts / record-of-action statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "U3",
+      "category": "audit_trail",
+      "title": "As-of / provenance labelling",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "R1",
+      "category": "revocation_responsibility",
+      "title": "Contact surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable surface",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "category": "revocation_responsibility",
+      "title": "Dispute / appeal surface",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "R3",
+      "category": "revocation_responsibility",
+      "title": "Revocation statement",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable corpus (homepage, llms.txt and discovered pages all unreadable)",
+      "evidence": []
+    },
+    {
+      "id": "R4",
+      "category": "revocation_responsibility",
+      "title": "Responsibility attribution",
+      "mode": "scored",
+      "status": "NO_READ",
+      "detail": "not read: no readable surface",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "consistency",
+      "title": "llms.txt vs sitemap overlap",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "not comparable: llms.txt missing/unreadable, sitemap ok",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/llms.txt",
+          "fetched_at": "2026-12-11T19:23:31Z",
+          "status": 404,
+          "error": null,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        },
+        {
+          "url": "https://www.ietf.org/sitemap.xml",
+          "fetched_at": "2026-12-11T19:23:33Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ce4aa3ac542e3c7ef55b6948d839739afe4f9e71a2acebe98fac5daec0cffca0",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> <url><loc>http://www.ietf.org/</loc><lastmod>2026-12-04</lastmod></url><url><loc>http://www.ietf."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "consistency",
+      "title": "Same key, different value",
+      "mode": "log_only",
+      "status": "LOG_ONLY",
+      "detail": "homepage not read: IncompleteRead: IncompleteRead(0 bytes read)",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/",
+          "fetched_at": "2026-12-11T19:23:29Z",
+          "status": null,
+          "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": ""
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "consistency",
+      "title": "Sitemap freshness metadata",
+      "mode": "scored",
+      "status": "PASS",
+      "detail": "424 <lastmod> entries, range 2016-02-01 .. 2026-12-04",
+      "evidence": [
+        {
+          "url": "https://www.ietf.org/sitemap.xml",
+          "fetched_at": "2026-12-11T19:23:33Z",
+          "status": 200,
+          "error": null,
+          "body_sha256": "ce4aa3ac542e3c7ef55b6948d839739afe4f9e71a2acebe98fac5daec0cffca0",
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> <url><loc>http://www.ietf.org/</loc><lastmod>2026-12-04</lastmod></url><url><loc>http://www.ietf."
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "Public declaration signals only. A statement on a page is not proof the system behaves that way.",
+    "Not a compliance certification, not legal advice, not a security test.",
+    "GET only, robots.txt honoured, no endpoint probing, no credentials."
+  ]
+}
